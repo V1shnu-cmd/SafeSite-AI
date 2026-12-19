@@ -133,6 +133,100 @@
   document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
   function val(id){return document.getElementById(id).value.trim()||"Not provided";}
+    const observationTemplates = {
+    ladder: {
+      type: "UNSAFE CONDITION",
+      title: "Unsafe Ladder Use",
+      details: "A damaged or improperly positioned ladder was observed at the work area, creating a risk of falling and injury.",
+      advice: "1. Use inspected and approved ladders.\n2. Place ladders on firm and level ground.\n3. Maintain three points of contact.\n4. Do not stand on the top step or overreach.",
+      code: "Chapter 10 – Working at Height",
+      action: "The worker was advised to stop unsafe ladder use. The ladder was removed from service pending inspection."
+    },
+    height: {
+      type: "UNSAFE CONDITION",
+      title: "Working at Height",
+      details: "Work at height was observed without adequate fall protection, creating a risk of serious injury.",
+      advice: "1. Provide suitable edge protection.\n2. Use approved fall protection systems where required.\n3. Inspect access equipment before use.",
+      code: "Chapter 10 – Working at Height",
+      action: "The unsafe activity was stopped and the responsible supervisor was informed."
+    },
+    housekeeping: {
+      type: "UNSAFE CONDITION",
+      title: "Poor Housekeeping",
+      details: "Materials and waste were found scattered in the work area, creating trip hazards and obstructing access.",
+      advice: "1. Remove waste regularly.\n2. Keep access routes clear.\n3. Store materials in designated areas.",
+      code: "Chapter 6 – Signs, Signals and Barricades",
+      action: "The area was instructed to be cleaned and materials arranged properly."
+    },
+    electrical: {
+      type: "UNSAFE CONDITION",
+      title: "Electrical Hazards",
+      details: "Electrical cables or equipment were found in an unsafe condition, creating a risk of electric shock.",
+      advice: "1. Inspect cables and equipment.\n2. Remove damaged items from service.\n3. Keep cables protected and away from walkways.",
+      code: "Electrical Safety requirements",
+      action: "The issue was reported to the responsible supervisor for corrective action."
+    },
+    storage: {
+      type: "UNSAFE CONDITION",
+      title: "Improper Material Storage",
+      details: "Materials were stored improperly and may fall, obstruct access or cause injuries.",
+      advice: "1. Store materials in designated areas.\n2. Stack materials safely and securely.\n3. Maintain clear access routes.",
+      code: "Chapter 7 – Material Handling and Storage",
+      action: "The materials were instructed to be rearranged and stored safely."
+    },
+    glass: {
+      type: "UNSAFE CONDITION",
+      title: "Manual Glass Handling",
+      details: "Glass panels were handled without adequate securing arrangements, creating a risk of glass falling or breaking.",
+      advice: "1. Use suitable glass handling equipment.\n2. Secure glass panels properly.\n3. Wear suitable cut-resistant PPE.\n4. Barricade the handling area.",
+      code: "Chapter 7 – Material Handling and Storage",
+      action: "The glass handling activity was stopped for review of safe handling arrangements."
+    },
+    scaffold: {
+      type: "UNSAFE CONDITION",
+      title: "Scaffold Safety",
+      details: "Scaffolding was observed with unsafe or incomplete components, creating a risk of falling.",
+      advice: "1. Ensure scaffolds are inspected by a competent person.\n2. Provide complete platforms and guardrails.\n3. Display valid inspection tags.\n4. Do not use damaged scaffolds.",
+      code: "Chapter 10 – Working at Height",
+      action: "Access to the affected scaffold was restricted pending inspection and rectification."
+    },
+    ppe: {
+      type: "UNSAFE ACT",
+      title: "PPE Non-Compliance",
+      details: "Workers were observed carrying out activities without the required personal protective equipment.",
+      advice: "1. Wear task-specific PPE.\n2. Supervisors must monitor PPE compliance.\n3. Provide workers with suitable PPE and awareness.",
+      code: "Personal Protective Equipment requirements",
+      action: "Workers were briefed and instructed to wear the required PPE before resuming work."
+    },
+    hotwork: {
+      type: "UNSAFE CONDITION",
+      title: "Hot Work Safety",
+      details: "Hot work arrangements were found inadequate, with potential fire hazards in the work area.",
+      advice: "1. Obtain an approved hot work permit.\n2. Remove or protect combustible materials.\n3. Keep suitable fire extinguishers available.\n4. Assign a fire watch where required.",
+      code: "Fire Prevention and Protection requirements",
+      action: "The activity was stopped pending verification of the hot work permit and required precautions."
+    },
+    lifting: {
+      type: "UNSAFE CONDITION",
+      title: "Unsafe Lifting Operations",
+      details: "Lifting operations were observed without adequate control measures, creating a risk of falling loads and injury.",
+      advice: "1. Use an approved lifting plan.\n2. Inspect lifting accessories.\n3. Establish an exclusion zone.\n4. Ensure competent personnel supervise the operation.",
+      code: "Lifting Operations and Material Handling requirements",
+      action: "The lifting activity was paused until the required safety arrangements were verified."
+    }
+  };
+
+  document.getElementById("obsTemplate").addEventListener("change", (event) => {
+    const template = observationTemplates[event.target.value];
+    if (!template) return;
+
+    document.getElementById("obsType").value = template.type;
+    document.getElementById("obsTitle").value = template.title;
+    document.getElementById("obsDetails").value = template.details;
+    document.getElementById("obsAdvice").value = template.advice;
+    document.getElementById("obsCode").value = template.code;
+    document.getElementById("obsAction").value = template.action;
+  });
   function setOutput(box,textId,text){document.getElementById(textId).textContent=text;document.getElementById(box).classList.add("show");}
   document.getElementById("makeObs").addEventListener("click",()=>{
     const text=[
