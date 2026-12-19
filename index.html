@@ -53,6 +53,22 @@
     <section id="observation" class="workspace">
       <button class="back" data-go="home">← Back to overview</button><div class="panel"><h2>Safety observation generator</h2><p class="intro">Enter what you observed. The tool formats a draft using a consistent HSE structure.</p>
         <div class="form-grid">
+          <div class="field full">
+  <label for="obsTemplate">Ready-made HSE templates</label>
+  <select id="obsTemplate">
+    <option value="">Choose a safety observation template</option>
+    <option value="ladder">Unsafe Ladder Use</option>
+    <option value="height">Working at Height</option>
+    <option value="housekeeping">Poor Housekeeping</option>
+    <option value="electrical">Electrical Hazards</option>
+    <option value="storage">Improper Material Storage</option>
+    <option value="glass">Manual Glass Handling</option>
+    <option value="scaffold">Scaffold Safety</option>
+    <option value="ppe">PPE Non-Compliance</option>
+    <option value="hotwork">Hot Work Safety</option>
+    <option value="lifting">Unsafe Lifting Operations</option>
+  </select>
+</div>
           <div class="field"><label for="obsType">Observation type</label><select id="obsType"><option>UNSAFE CONDITION</option><option>UNSAFE ACT</option></select></div>
           <div class="field"><label for="obsRisk">Risk rating</label><select id="obsRisk"><option>H</option><option selected>M</option><option>L</option></select></div>
           <div class="field full"><label for="obsTitle">Short title</label><input id="obsTitle" placeholder="e.g. Improper material storage"></div>
