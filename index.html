@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeSite AI is an open-source HSE documentation assistant for drafting safety observations, risk assessments, toolbox talks and incident reports.">
+  <meta name="theme-color" content="#10231f">
+  <title>SafeSite AI — HSE Workspace</title>
+  <style>
+    :root{--bg:#f4f7f5;--panel:#fff;--ink:#172521;--muted:#687872;--line:#e1e9e4;--green:#167653;--green2:#e8f5ee;--nav:#10231f;--amber:#a35b0b;--red:#b63b36;--shadow:0 12px 32px rgba(18,48,36,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+    aside{background:var(--nav);color:#eaf4ef;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:38px;height:38px;border-radius:12px;background:#b7edce;color:#123c2d;display:grid;place-items:center;font-weight:900;font-size:20px}.brand strong{display:block;font-size:17px;letter-spacing:-.3px}.brand small{color:#9db4aa;font-size:11px}
+    .nav-label{color:#8da79b;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:-16px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c4d5cd;text-align:left;padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:#23463a;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;border:1px solid #345348;border-radius:13px;padding:14px;color:#a9c0b5;font-size:12px}.side-note b{display:block;color:#effaf3;margin-bottom:5px}
+    main{min-width:0;padding:30px clamp(18px,4vw,52px) 56px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);font-weight:800}.topbar h1{font-size:27px;letter-spacing:-1px;margin:3px 0 0}.status{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;white-space:nowrap}.status span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ca56f;margin-right:7px}
+    .welcome{background:linear-gradient(115deg,#153d30,#23684d);color:white;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px}.welcome h2{font-size:22px;margin:0 0 5px;letter-spacing:-.5px}.welcome p{margin:0;color:#c7e0d3;max-width:580px;font-size:13px}.welcome .shield{font-size:48px;opacity:.9}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.stat,.panel,.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:17px 19px}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:4px}.stat em{font-size:11px;color:var(--green);font-style:normal}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-head h2{margin:0;font-size:17px;letter-spacing:-.3px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tool-card{padding:19px;display:flex;gap:14px;align-items:flex-start;text-align:left;color:inherit;width:100%;transition:.15s}.tool-card:hover{transform:translateY(-2px);border-color:#9acbb0}.tool-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--green2);display:grid;place-items:center;font-size:20px}.tool-card h3{margin:1px 0 4px;font-size:14px}.tool-card p{margin:0;color:var(--muted);font-size:12px}
+    .workspace{display:none}.workspace.active{display:block}.panel{padding:22px;margin-top:10px}.panel h2{margin:0 0 5px;font-size:19px}.panel .intro{margin:0 0 20px;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#42554d}.field input,.field select,.field textarea{width:100%;border:1px solid #d9e3dd;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4b9c75;box-shadow:0 0 0 3px #e4f4ea}.field textarea{min-height:86px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;font-size:12px}.btn.primary{background:var(--green);color:white}.btn.secondary{background:#edf3ef;color:#29463a}.btn:hover{filter:brightness(.97)}.output{margin-top:18px;border:1px dashed #b8cfc1;background:#f8fbf9;border-radius:12px;padding:16px;display:none}.output.show{display:block}.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.output-head b{font-size:13px}.output pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 inherit;margin:0;color:#263a31}
+    .notice{margin-top:18px;padding:12px 14px;background:#fff8e9;border:1px solid #f0dfb8;border-radius:10px;color:#79531c;font-size:11px}.back{border:0;background:none;color:var(--green);font-weight:700;padding:0;margin-bottom:12px}.footer{margin-top:30px;color:#87958e;font-size:11px;text-align:center}
+    @media(max-width:760px){.app{grid-template-columns:1fr}aside{padding:14px 14px 10px;gap:12px}.brand{padding:0 4px}.nav-label,.side-note{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav .ico{display:none}main{padding:20px 15px 40px}.topbar h1{font-size:22px}.welcome{padding:20px}.welcome .shield{font-size:34px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.tools{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+    @media print{aside,.topbar,.welcome,.stats,.tools,.section-head,.back,.actions,.footer,.notice{display:none!important}main{padding:0}.workspace{display:none!important}.workspace.active{display:block!important}.panel{box-shadow:none;border:0;padding:0}.output{display:block!important;border:0;background:white;padding:0}.output pre{font-size:11pt}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SafeSite AI</strong><small>HSE WORKSPACE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+      <button data-page="observation"><span class="ico">◉</span>Observations</button>
+      <button data-page="risk"><span class="ico">⚑</span>Risk assessment</button>
+      <button data-page="toolbox"><span class="ico">▤</span>Toolbox talks</button>
+      <button data-page="incident"><span class="ico">＋</span>Incident reports</button>
+    </nav>
+    <div class="side-note"><b>Built for safer work.</b>Simple tools to help HSE teams draft consistent safety documentation.</div>
+  </aside>
+  <main>
+    <header class="topbar"><div><div class="eyebrow">Health · Safety · Environment</div><h1 id="pageTitle">Overview</h1></div><div class="status"><span></span>Local workspace</div></header>
+    <section id="home" class="workspace active">
+      <div class="welcome"><div><h2>Welcome to your HSE workspace</h2><p>Draft clear safety documentation, structure site observations and prepare practical toolbox talks — all in one place.</p></div><div class="shield">🛡️</div></div>
+      <div class="stats"><div class="stat"><small>Available tools</small><strong>04</strong><em>Ready to use</em></div><div class="stat"><small>Data storage</small><strong>Local</strong><em>No account required</em></div><div class="stat"><small>Project status</small><strong>v0.1</strong><em>Early preview</em></div></div>
+      <div class="section-head"><div><h2>HSE tools</h2><p>Choose a tool to start drafting.</p></div></div>
+      <div class="tools">
+        <button class="tool-card" data-go="observation"><span class="tool-icon">◉</span><span><h3>Safety observation</h3><p>Draft unsafe act / unsafe condition observations with advisory and action taken.</p></span></button>
+        <button class="tool-card" data-go="risk"><span class="tool-icon">⚑</span><span><h3>Risk assessment</h3><p>Record hazards, likelihood, severity and suggested controls.</p></span></button>
+        <button class="tool-card" data-go="toolbox"><span class="tool-icon">▤</span><span><h3>Toolbox talk</h3><p>Prepare a short briefing with key safety points.</p></span></button>
+        <button class="tool-card" data-go="incident"><span class="tool-icon">＋</span><span><h3>Incident report</h3><p>Structure incident details and follow-up actions.</p></span></button>
+      </div>
+      <div class="notice">SafeSite AI is a drafting aid, not an AI model or a substitute for competent HSE review, approved risk assessments, local legislation or site procedures. Verify every output before use.</div>
+    </section>
+    <section id="observation" class="workspace">
+      <button class="back" data-go="home">← Back to overview</button><div class="panel"><h2>Safety observation generator</h2><p class="intro">Enter what you observed. The tool formats a draft using a consistent HSE structure.</p>
+        <div class="form-grid">
+          <div class="field"><label for="obsType">Observation type</label><select id="obsType"><option>UNSAFE CONDITION</option><option>UNSAFE ACT</option></select></div>
+          <div class="field"><label for="obsRisk">Risk rating</label><select id="obsRisk"><option>H</option><option selected>M</option><option>L</option></select></div>
+          <div class="field full"><label for="obsTitle">Short title</label><input id="obsTitle" placeholder="e.g. Improper material storage"></div>
+          <div class="field full"><label for="obsDetails">Observation details</label><textarea id="obsDetails" placeholder="Describe the unsafe condition or act, location and possible consequence..."></textarea></div>
+          <div class="field full"><label for="obsAdvice">Advisory / recommendations</label><textarea id="obsAdvice" placeholder="Enter practical corrective recommendations..."></textarea></div>
+          <div class="field full"><label for="obsAction">Action taken</label><textarea id="obsAction" placeholder="Enter what was actually done at the site..."></textarea></div>
+          <div class="field full"><label for="obsCode">Dubai Municipality Code of Construction Safety Practice</label><input id="obsCode" placeholder="e.g. Chapter 7 – Material Handling and Storage"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="makeObs">Generate observation</button><button class="btn secondary" data-clear="observation">Clear form</button></div>
+        <div class="output" id="obsOutput"><div class="output-head"><b>Generated draft</b><button class="btn secondary" data-copy="obsText">Copy text</button></div><pre id="obsText"></pre><div class="actions"><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></div>
+      </div>
+    </section>
+    <section id="risk" class="workspace">
+      <button class="back" data-go="home">← Back to overview</button><div class="panel"><h2>Risk assessment helper</h2><p class="intro">A simple 5 × 5 screening matrix. Confirm scoring against your organisation's approved matrix.</p>
+        <div class="form-grid">
+          <div class="field full"><label for="task">Task / activity</label><input id="task" placeholder="e.g. Manual handling of glass panels"></div>
+          <div class="field full"><label for="hazard">Hazard and potential harm</label><textarea id="hazard" placeholder="e.g. Unsecured glass may fall and cause cuts or crush injuries."></textarea></div>
+          <div class="field"><label for="likelihood">Likelihood (1–5)</label><select id="likelihood"><option value="1">1 — Rare</option><option value="2">2 — Unlikely</option><option value="3" selected>3 — Possible</option><option value="4">4 — Likely</option><option value="5">5 — Almost certain</option></select></div>
+          <div class="field"><label for="severity">Severity (1–5)</label><select id="severity"><option value="1">1 — Insignificant</option><option value="2">2 — Minor</option><option value="3" selected>3 — Moderate</option><option value="4">4 — Major</option><option value="5">5 — Severe</option></select></div>
+          <div class="field full"><label for="controls">Control measures</label><textarea id="controls" placeholder="List elimination, substitution, engineering, administrative and PPE controls where applicable..."></textarea></div>
+          <div class="field full"><label for="residual">Residual risk / further action</label><textarea id="residual" placeholder="Describe remaining risk and any additional controls..."></textarea></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="makeRisk">Calculate and generate</button><button class="btn secondary" data-clear="risk">Clear form</button></div>
+        <div class="output" id="riskOutput"><div class="output-head"><b>Risk assessment draft</b><button class="btn secondary" data-copy="riskText">Copy text</button></div><pre id="riskText"></pre><div class="actions"><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></div>
+      </div>
+    </section>
+    <section id="toolbox" class="workspace">
+      <button class="back" data-go="home">← Back to overview</button><div class="panel"><h2>Toolbox talk builder</h2><p class="intro">Create a short briefing outline for a site safety meeting.</p>
+        <div class="form-grid">
+          <div class="field full"><label for="tbtTopic">Topic</label><input id="tbtTopic" placeholder="e.g. Safe use of portable ladders"></div>
+          <div class="field"><label for="tbtAudience">Audience</label><input id="tbtAudience" placeholder="e.g. Site workers and supervisors"></div>
+          <div class="field"><label for="tbtDuration">Duration</label><select id="tbtDuration"><option>5 minutes</option><option selected>10 minutes</option><option>15 minutes</option></select></div>
+          <div class="field full"><label for="tbtHazards">Main hazards</label><textarea id="tbtHazards" placeholder="List the hazards relevant to this activity..."></textarea></div>
+          <div class="field full"><label for="tbtPoints">Briefing points / safe practices</label><textarea id="tbtPoints" placeholder="Enter the key instructions workers must follow..."></textarea></div>
+          <div class="field full"><label for="tbtEmergency">Emergency arrangements</label><textarea id="tbtEmergency" placeholder="Relevant site emergency response and reporting arrangements..."></textarea></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="makeTbt">Generate toolbox talk</button><button class="btn secondary" data-clear="toolbox">Clear form</button></div>
+        <div class="output" id="tbtOutput"><div class="output-head"><b>Toolbox talk draft</b><button class="btn secondary" data-copy="tbtText">Copy text</button></div><pre id="tbtText"></pre><div class="actions"><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></div>
+      </div>
+    </section>
+    <section id="incident" class="workspace">
+      <button class="back" data-go="home">← Back to overview</button><div class="panel"><h2>Incident report builder</h2><p class="intro">Organise factual incident information. Do not speculate about causes; record confirmed facts separately from investigation findings.</p>
+        <div class="form-grid">
+          <div class="field"><label for="incDate">Date and time</label><input id="incDate" type="datetime-local"></div>
+          <div class="field"><label for="incLocation">Location</label><input id="incLocation" placeholder="Area / level / villa"></div>
+          <div class="field"><label for="incType">Incident type</label><select id="incType"><option>Near miss</option><option>Property damage</option><option>First aid case</option><option>Medical treatment</option><option>Lost time injury</option><option>Environmental incident</option><option>Other</option></select></div>
+          <div class="field"><label for="incInjury">Injury / damage outcome</label><input id="incInjury" placeholder="e.g. No injury; glass panel damaged"></div>
+          <div class="field full"><label for="incSummary">Factual description</label><textarea id="incSummary" placeholder="Who was involved, what happened and what was observed? Use factual wording."></textarea></div>
+          <div class="field full"><label for="incImmediate">Immediate actions taken</label><textarea id="incImmediate" placeholder="List actions completed immediately after the incident..."></textarea></div>
+          <div class="field full"><label for="incPrevent">Preventive actions / recommendations</label><textarea id="incPrevent" placeholder="List proposed actions to prevent recurrence..."></textarea></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="makeInc">Generate incident report</button><button class="btn secondary" data-clear="incident">Clear form</button></div>
+        <div class="output" id="incOutput"><div class="output-head"><b>Incident report draft</b><button class="btn secondary" data-copy="incText">Copy text</button></div><pre id="incText"></pre><div class="actions"><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></div>
+      </div>
+    </section>
+    <div class="footer">SafeSite AI · Open-source HSE drafting toolkit · Early preview</div>
+  </main>
+</div>
+<script>
+  const titles={home:"Overview",observation:"Safety observations",risk:"Risk assessment",toolbox:"Toolbox talks",incident:"Incident reports"};
+  function showPage(id){document.querySelectorAll(".workspace").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id]||"Overview";window.scrollTo({top:0,behavior:"smooth"});}
+  document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+  function val(id){return document.getElementById(id).value.trim()||"Not provided";}
+  function setOutput(box,textId,text){document.getElementById(textId).textContent=text;document.getElementById(box).classList.add("show");}
+  document.getElementById("makeObs").addEventListener("click",()=>{
+    const text=[
+      "HSE SAFETY OBSERVATION",
+      "1. Risk Rating: "+val("obsRisk"),
+      "2. "+val("obsType"),
+      "Title: "+val("obsTitle"),
+      "Observation: "+val("obsDetails"),
+      "3. ADVISORY",
+      val("obsAdvice"),
+      "4. Dubai Municipality Code of Construction Safety Practice",
+      val("obsCode"),
+      "5. ACTION TAKEN",
+      val("obsAction")
+    ].join("\n\n");
+    setOutput("obsOutput","obsText",text);
+  });
+  document.getElementById("makeRisk").addEventListener("click",()=>{
+    const score=Number(val("likelihood"))*Number(val("severity"));
+    const level=score>=15?"HIGH":score>=6?"MEDIUM":"LOW";
+    const text=["RISK ASSESSMENT DRAFT","Activity: "+val("task"),"Hazard and potential harm: "+val("hazard"),"Initial likelihood: "+val("likelihood"),"Initial severity: "+val("severity"),"Initial risk score: "+score+" / 25","Indicative risk band: "+level,"Control measures: "+val("controls"),"Residual risk / further action: "+val("residual"),"","Note: This is a simple indicative 5×5 calculation. Confirm the risk band and controls using the project's approved risk matrix and competent review."].join("\n\n");
+    setOutput("riskOutput","riskText",text);
+  });
+  document.getElementById("makeTbt").addEventListener("click",()=>{
+    const text=["TOOLBOX TALK","Topic: "+val("tbtTopic"),"Audience: "+val("tbtAudience"),"Duration: "+val("tbtDuration"),"","1. PURPOSE AND INTRODUCTION","Explain why this topic is relevant to today's work and identify the activity being discussed.","","2. MAIN HAZARDS",val("tbtHazards"),"","3. SAFE WORKING PRACTICES",val("tbtPoints"),"","4. EMERGENCY ARRANGEMENTS",val("tbtEmergency"),"","5. WORKER CONFIRMATION","Invite questions, confirm understanding and record attendance in the approved site format."].join("\n");
+    setOutput("tbtOutput","tbtText",text);
+  });
+  document.getElementById("makeInc").addEventListener("click",()=>{
+    const date=document.getElementById("incDate").value||"Not provided";
+    const text=["INCIDENT REPORT DRAFT","Date and time: "+date,"Location: "+val("incLocation"),"Incident type: "+val("incType"),"Injury / damage outcome: "+val("incInjury"),"","1. INCIDENT DESCRIPTION",val("incSummary"),"","2. IMMEDIATE ACTIONS TAKEN",val("incImmediate"),"","3. PREVENTIVE ACTIONS / RECOMMENDATIONS",val("incPrevent"),"","Investigation findings and root cause should be added only after verification."].join("\n");
+    setOutput("incOutput","incText",text);
+  });
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const text=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(text);b.textContent="Copied";setTimeout(()=>b.textContent="Copy text",1400)}catch{b.textContent="Select text to copy";}}));
+  document.querySelectorAll("[data-clear]").forEach(b=>b.addEventListener("click",()=>{const section=document.getElementById(b.dataset.clear);section.querySelectorAll("input,textarea").forEach(el=>el.value="");section.querySelectorAll("select").forEach(el=>el.selectedIndex=0);section.querySelectorAll(".output").forEach(el=>el.classList.remove("show"));}));
+</script>
+</body>
+</html>
