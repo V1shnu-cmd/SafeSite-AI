@@ -67,6 +67,16 @@
     <option value="ppe">PPE Non-Compliance</option>
     <option value="hotwork">Hot Work Safety</option>
     <option value="lifting">Unsafe Lifting Operations</option>
+    <option value="cable">Poor Cable Management</option>
+<option value="barricade">Missing Safety Barricade</option>
+<option value="manlift">Unsafe Manlift Operation</option>
+<option value="glassdamage">Damaged Glass</option>
+<option value="manhole">Open Manhole</option>
+<option value="aframe">Unsafe A-Frame Ladder</option>
+<option value="fire">Fire Extinguisher Issues</option>
+<option value="chemical">Unsafe Chemical Storage</option>
+<option value="access">Blocked Access Routes</option>
+<option value="ppecheck">Missing Task-Specific PPE</option>
   </select>
 </div>
           <div class="field"><label for="obsType">Observation type</label><select id="obsType"><option>UNSAFE CONDITION</option><option>UNSAFE ACT</option></select></div>
@@ -213,6 +223,88 @@
       advice: "1. Use an approved lifting plan.\n2. Inspect lifting accessories.\n3. Establish an exclusion zone.\n4. Ensure competent personnel supervise the operation.",
       code: "Lifting Operations and Material Handling requirements",
       action: "The lifting activity was paused until the required safety arrangements were verified."
+    }
+  };
+      },
+    cable: {
+      type: "UNSAFE CONDITION",
+      title: "Poor Cable Management",
+      details: "Electrical cables were found across the work area, creating trip hazards and possible cable damage.",
+      advice: "1. Route cables safely.\n2. Use suitable cable protectors.\n3. Keep walkways clear.\n4. Inspect cables regularly.",
+      code: "Electrical Safety requirements",
+      action: "The issue was reported for proper cable arrangement."
+    },
+    barricade: {
+      type: "UNSAFE CONDITION",
+      title: "Missing Safety Barricade",
+      details: "An area requiring restricted access was found without adequate barricading or warning signs.",
+      advice: "1. Install suitable barricades.\n2. Display warning signs.\n3. Restrict unauthorized access.",
+      code: "Chapter 6 – Signs, Signals and Barricades",
+      action: "The responsible supervisor was informed to arrange suitable barricading."
+    },
+    manlift: {
+      type: "UNSAFE CONDITION",
+      title: "Unsafe Manlift Operation",
+      details: "Manlift operation was observed without adequate control of the surrounding work area.",
+      advice: "1. Ensure operators are trained and authorized.\n2. Conduct pre-use inspections.\n3. Assign a trained ground person where required.\n4. Maintain safe clearance.",
+      code: "Chapter 10 – Working at Height",
+      action: "The concern was reported to the supervisor for corrective action."
+    },
+    glassdamage: {
+      type: "UNSAFE CONDITION",
+      title: "Damaged Glass",
+      details: "Damaged glass was identified at the work location, presenting a potential risk of cuts or falling glass.",
+      advice: "1. Restrict access to the affected area.\n2. Display warning signs.\n3. Arrange safe removal by competent personnel.\n4. Inspect surrounding panels.",
+      code: "Chapter 7 – Material Handling and Storage",
+      action: "The affected area was identified for warning signs and further corrective action."
+    },
+    manhole: {
+      type: "UNSAFE CONDITION",
+      title: "Open Manhole",
+      details: "An open manhole was observed without adequate protection, creating a fall hazard.",
+      advice: "1. Provide a secure cover or suitable barricade.\n2. Display warning signs.\n3. Restrict unauthorized access.\n4. Inspect the area before reopening.",
+      code: "Chapter 6 – Signs, Signals and Barricades",
+      action: "The responsible team was informed to secure the opening."
+    },
+    aframe: {
+      type: "UNSAFE ACT",
+      title: "Unsafe A-Frame Ladder",
+      details: "An A-frame ladder was observed being used unsafely, creating a potential fall hazard.",
+      advice: "1. Fully open and lock the ladder.\n2. Place it on firm, level ground.\n3. Do not stand on prohibited steps.\n4. Avoid overreaching.",
+      code: "Chapter 10 – Working at Height",
+      action: "The worker was advised to follow safe ladder-use practices."
+    },
+    fire: {
+      type: "UNSAFE CONDITION",
+      title: "Fire Extinguisher Issues",
+      details: "A fire extinguisher was found inaccessible, inadequately maintained or without a visible inspection status.",
+      advice: "1. Keep extinguishers accessible.\n2. Ensure inspection status is current.\n3. Provide suitable signage.\n4. Report defective equipment.",
+      code: "Fire Prevention and Protection requirements",
+      action: "The issue was reported to the responsible team for verification."
+    },
+    chemical: {
+      type: "UNSAFE CONDITION",
+      title: "Unsafe Chemical Storage",
+      details: "Chemical containers were observed without adequate identification or safe storage arrangements.",
+      advice: "1. Label all chemical containers.\n2. Refer to the relevant SDS.\n3. Store incompatible chemicals separately.\n4. Provide suitable spill controls.",
+      code: "Hazardous Substances Safety requirements",
+      action: "The responsible team was informed to identify and arrange safe storage of the chemicals."
+    },
+    access: {
+      type: "UNSAFE CONDITION",
+      title: "Blocked Access Routes",
+      details: "Materials or equipment were obstructing designated access routes and emergency pathways.",
+      advice: "1. Remove obstructions.\n2. Keep emergency exits clear.\n3. Maintain designated walkways.\n4. Monitor housekeeping.",
+      code: "Chapter 6 – Signs, Signals and Barricades",
+      action: "The area was reported for removal of the obstruction."
+    },
+    ppecheck: {
+      type: "UNSAFE ACT",
+      title: "Missing Task-Specific PPE",
+      details: "Workers were observed performing activities without all required task-specific PPE.",
+      advice: "1. Identify PPE requirements before work.\n2. Provide suitable protective equipment.\n3. Ensure workers use PPE correctly.\n4. Monitor compliance.",
+      code: "Personal Protective Equipment requirements",
+      action: "Workers were reminded to use the required PPE."
     }
   };
 
